@@ -25,8 +25,8 @@ Top-10 heads at `prefix_match > 0.5`. (Full table: `results/pythia_160m_heads.js
 I computed the per-position cross-entropy loss on 32 Pile sequences (max_len = 512) using Pythia-410M's final checkpoint. The loss drops sharply between positions ~5 and ~50, the characteristic in-context-learning signature.
 
 - Loss at position 1: 7.44
-- Loss at position 10: 2.35
-- Minimum loss in the first 64 positions (where all 32 entries contribute): 1.49 at position 59
+- Loss at position 10: 2.34
+- Minimum loss in the first 66 positions (where all 32 entries contribute): 1.49 at position 60
 - (Padding is masked out, so past position ~66 each point averages only the entries long enough to reach it, and the tail gets noisier.)
 
 ![ICL loss curve](../results/icl_curve_pythia_410m.png)
