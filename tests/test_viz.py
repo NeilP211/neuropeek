@@ -68,3 +68,22 @@ def test_scaling_law_figure_with_fit_includes_curve():
     }
     fig = emergence_plots.scaling_law_figure(fit)
     assert len(fig.data) == 2  # markers + fit curve
+
+
+def test_scaling_law_figure_y_range_not_degenerate_when_steps_equal():
+    # The real result: every size emerges at step 1000. Plotly's log-axis
+    # autorange collapses to zero height on identical y values, pinning the
+    # points to the frame edge and hiding the fit line, so the figure must
+    # set an explicit range with room around the data.
+    fit = {
+        "per_size": {
+            "160M": {"emerge_step": 1000},
+            "410M": {"emerge_step": 1000},
+            "1.4B": {"emerge_step": 1000},
+        },
+        "fit": {"a": 1000.0, "b": 0.0, "b_ci": (0.0, 0.0)},
+        "threshold": 0.3,
+    }
+    fig = emergence_plots.scaling_law_figure(fit)
+    lo, hi = fig.layout.yaxis.range
+    assert lo < 3 < hi  # log10(1000) sits strictly inside the axis

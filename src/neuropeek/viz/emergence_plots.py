@@ -86,4 +86,11 @@ def scaling_law_figure(fit: dict) -> go.Figure:
         xaxis_type="log",
         yaxis_type="log",
     )
+    # Plotly's log-axis autorange collapses when every y is equal (the real
+    # result), so set the range (log10 units) with half a decade of padding.
+    plotted = [y for trace in fig.data for y in trace.y if y > 0]
+    if plotted:
+        fig.update_yaxes(
+            range=[np.log10(min(plotted)) - 0.5, np.log10(max(plotted)) + 0.5]
+        )
     return fig
