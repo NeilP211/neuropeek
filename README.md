@@ -47,7 +47,7 @@ methodology in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
 
 ```bash
 uv sync --extra dev
-make test                                   # full pytest suite (41 tests)
+make test                                   # full pytest suite (43 tests)
 make lint                                   # ruff check
 uv run python scripts/identify_pythia_160m.py    # P3, top induction heads on Pythia-160M
 uv run python scripts/reproduce_olsson.py        # P4, ICL loss-by-position curve on Pythia-410M
@@ -110,7 +110,7 @@ internet access (it renders inside an iframe so its script can run under Gradio)
 | `src/neuropeek/viz/` | Plotly emergence heatmap + scaling-law figure + CircuitsVis attention |
 | `src/neuropeek/tracking.py` | wandb wrapper with offline fallback |
 | `scripts/` | Runnable drivers for each phase |
-| `tests/` | 41 unit tests, CPU-only, runs in CI |
+| `tests/` | 43 unit tests, CPU-only, runs in CI |
 | `docs/writeup.md` | LessWrong-style writeup |
 | `docs/METHODOLOGY.md` | Exact protocols, definitions, and reproducibility checklist |
 
