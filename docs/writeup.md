@@ -29,13 +29,13 @@ I computed the per-position cross-entropy loss on 32 Pile sequences (max_len = 5
 - Minimum loss (1.49) at position 59
 - (Tail positions inflated by variable-length Pile entries, see Methodology §3.)
 
-![ICL loss curve](figures/icl_curve_pythia_410m.png)
+![ICL loss curve](../results/icl_curve_pythia_410m.png)
 
 ## The (scale × step) emergence grid
 
 To map the emergence boundary I swept 3 model sizes × 12 log-spaced training checkpoints, 36 cells. Each cell loads the corresponding (Pythia, step) revision via HuggingFace and computes the prefix-matching score on 64 random-repeat sequences.
 
-![Emergence heatmap](figures/emergence_heatmap.png)
+![Emergence heatmap](../results/figures/emergence_heatmap.png)
 
 ### Per-size cross-sections
 
@@ -90,7 +90,7 @@ Fitting `emergence_step = a · N^b` to the per-size emergence points (where the 
 - Threshold robustness: at threshold 0.2 and 0.4 all sizes still emerge at step 1000.
 - (Exact JSON: `results/scaling_law_fit.json`.)
 
-![Scaling law](figures/scaling_law.png)
+![Scaling law](../results/figures/scaling_law.png)
 
 **Interpretation.** The headline reading is *induction-head formation is a property of the training schedule, not the model.* Across an 8.7× parameter range (160M → 1.4B), the phase transition lands inside the same training-step window. This is mildly surprising, naively one might expect larger models to either (a) form induction heads sooner because they have more capacity to dedicate to the circuit, or (b) form them later because the optimisation landscape is more complex. We see neither: the timing is locked to the data the model has seen, not the model itself.
 
