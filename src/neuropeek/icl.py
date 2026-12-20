@@ -24,7 +24,7 @@ def loss_by_position(
 
     logits: (batch, seq, vocab) — predictions for positions 0..seq-1.
     tokens: (batch, seq)        — the actual tokens.
-    mask:   (batch, seq) bool, optional — True for real tokens, False for
+    mask:   (batch, seq) bool, optional: True for real tokens, False for
             padding. Padded targets are left out of each position's mean.
 
     Returns (seq - 1,) — mean CE loss at each predicted position (1..seq-1).
