@@ -27,3 +27,19 @@ def test_loss_by_position_lower_for_repeated_token():
         logits[0, t, next_tok] = 10.0
     loss = icl.loss_by_position(logits, tokens)
     assert loss[3:].mean().item() < 0.01
+
+
+def test_loss_by_position_ignores_padding():
+    # Two sequences batched together: the second is shorter and right-padded.
+    # Padding targets must not be scored, or the curve's tail is inflated by
+    # how many short entries are in the batch rather than by the model.
+    vocab, seq_len = 4, 6
+    tokens = torch.tensor([[1, 2, 3, 1, 2, 3], [1, 2, 3, 0, 0, 0]])
+    mask = torch.tensor([[1, 1, 1, 1, 1, 1], [1, 1, 1, 0, 0, 0]], dtype=torch.bool)
+    logits = torch.full((2, seq_len, vocab), -10.0)
+    for t in range(seq_len - 1):
+        logits[0, t, tokens[0, t + 1]] = 10.0  # seq 0 predicted perfectly
+        logits[1, t, 3] = 10.0  # seq 1 always predicts 3 (wrong on padding)
+    loss = icl.loss_by_position(logits, tokens, mask=mask)
+    # Positions 3+ only have seq 0 as a valid target, which is near-zero loss.
+    assert loss[2:].max().item() < 0.01

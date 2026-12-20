@@ -40,6 +40,8 @@ Per-position cross-entropy loss averaged over the batch:
 ```
 loss[t] = mean_b CE(softmax(logits[b, t, :]), tokens[b, t+1])  for t in 0..seq_len-2
 ```
+Entries tokenize to different lengths and are right-padded in the batch; padded targets are masked out, so each position averages only the entries that reach it.
+
 Implementation: `src/neuropeek/icl.py::loss_by_position`.
 
 ## 4. Checkpoint selection (emergence grid)

@@ -26,8 +26,8 @@ I computed the per-position cross-entropy loss on 32 Pile sequences (max_len = 5
 
 - Loss at position 1: 7.44
 - Loss at position 10: 2.35
-- Minimum loss (1.49) at position 59
-- (Tail positions inflated by variable-length Pile entries, see Methodology §3.)
+- Minimum loss in the first 64 positions (where all 32 entries contribute): 1.49 at position 59
+- (Padding is masked out, so past position ~66 each point averages only the entries long enough to reach it, and the tail gets noisier.)
 
 ![ICL loss curve](../results/icl_curve_pythia_410m.png)
 
